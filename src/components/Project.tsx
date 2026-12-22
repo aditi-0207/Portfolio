@@ -1,73 +1,91 @@
-import React from "react";
-import mock01 from '../assets/images/mock01.png';
-import mock02 from '../assets/images/mock02.png';
-import mock03 from '../assets/images/mock03.png';
-import mock04 from '../assets/images/mock04.png';
-import mock05 from '../assets/images/mock05.png';
-import mock06 from '../assets/images/mock06.png';
-import mock07 from '../assets/images/mock07.png';
-import mock08 from '../assets/images/mock08.png';
-import mock09 from '../assets/images/mock09.png';
-import mock10 from '../assets/images/mock10.png';
-import '../assets/styles/Project.scss';
+import React, { useState } from "react";
+import "../assets/styles/Project.scss";
+
+const projects = [
+    {
+        name: "Brewlytics",
+        category: "Café business intelligence",
+        image: `${process.env.PUBLIC_URL}/projects/brewlytics.png`,
+        alt: "Brewlytics café viability analysis homepage",
+        description: "A café viability planning platform for exploring a business idea before investing in it. It combines revenue and profitability projections with break-even, demand, location, competition, and investment-risk assessments into a clear viability score.",
+        technologies: ["React", "Node.js", "Express", "PostgreSQL"],
+        link: "https://github.com/aditi-0207/Brewlytics",
+        linkLabel: "View on GitHub",
+        liveLink: "https://brewlytics-puce.vercel.app/",
+    },
+    {
+        name: "InsightLedger",
+        category: "Full-stack sales analytics",
+        image: `${process.env.PUBLIC_URL}/projects/insightledger.png`,
+        alt: "InsightLedger analytics platform homepage",
+        description: "A full-stack analytics platform that turns uploaded sales data into decision-ready insights. It supports CSV, Excel, and table-based PDF files, then surfaces revenue and order KPIs, monthly and regional trends, and top-performing products, cities, and states.",
+        technologies: ["React", "FastAPI", "Pandas", "Recharts"],
+        link: "https://github.com/aditi-0207/InsightLedger",
+        linkLabel: "View on GitHub",
+        liveLink: "https://insightledger-frontend.vercel.app/",
+    },
+    {
+        name: "Blinkit Sales Dashboard",
+        category: "Power BI · Retail analytics",
+        image: `${process.env.PUBLIC_URL}/projects/blinkit-dashboard.png`,
+        alt: "Power BI dashboard showing Blinkit outlet and product sales analytics",
+        description: "An interactive retail sales dashboard that compares outlet performance, product categories, and customer ratings. KPI cards and visual breakdowns show total and average sales, item counts, outlet establishment trends, outlet size, location tier, and fat content.",
+        technologies: ["Power BI", "SQL", "DAX", "Data visualization"],
+        link: "https://github.com/Aditi2107/RetailRadar-Blinkit-Sales-Insights-Engine",
+        linkLabel: "View on GitHub",
+    },
+];
 
 function Project() {
-    return(
-    <div className="projects-container" id="projects">
-        <h1>Personal Projects</h1>
-        <div className="projects-grid">
-            <div className="project">
-                <a href="https://www.filmate.club/" target="_blank" rel="noreferrer"><img src={mock10} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://www.filmate.club/" target="_blank" rel="noreferrer"><h2>Filmate AI</h2></a>
-                <p>Developed movie finder app with semantic search and sentiment analysis using OpenAI GPT-3.5 Turbo, Qdrant, React, and Flask.</p>
+    const [activeIndex, setActiveIndex] = useState(0);
+    const project = projects[activeIndex];
+    const showProject = (index: number) => setActiveIndex((index + projects.length) % projects.length);
+
+    return (
+        <section className="projects-container" id="projects" aria-label="Selected projects">
+            <div className="projects-heading">
+                <div>
+                    <p className="projects-eyebrow">A selection of my work</p>
+                    <h1>Featured Projects</h1>
+                </div>
+                <span className="projects-count">0{activeIndex + 1} <span>/</span> 0{projects.length}</span>
             </div>
-            <div className="project">
-                <a href="https://yujisatojr.itch.io/highspeedchase" target="_blank" rel="noreferrer"><img src={mock09} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://yujisatojr.itch.io/highspeedchase" target="_blank" rel="noreferrer"><h2>High Speed Chase</h2></a>
-                <p>Designed, developed, and launched a 3D multiplayer racing game with C# and Unity. This is available on Itch.io for gamers worldwide to enjoy.</p>
+
+            <div className="project-showcase" aria-live="polite">
+                <div className="project-preview">
+                    <img key={project.image} src={project.image} alt={project.alt} />
+                    <span className="preview-label">Project preview</span>
+                </div>
+                <div className="project-details">
+                    <p className="project-category">{project.category}</p>
+                    <h2>{project.name}</h2>
+                    <p className="project-description">{project.description}</p>
+                    <ul className="project-tech" aria-label="Technologies">
+                        {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                    </ul>
+                    <div className="project-links">
+                        <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
+                            {project.linkLabel}<span aria-hidden="true"> ↗</span>
+                        </a>
+                        {project.liveLink && (
+                            <a className="project-link project-live-link" href={project.liveLink} target="_blank" rel="noreferrer">
+                                Visit live site<span aria-hidden="true"> ↗</span>
+                            </a>
+                        )}
+                    </div>
+                    <div className="carousel-controls">
+                        <button type="button" onClick={() => showProject(activeIndex - 1)} aria-label="Previous project">←</button>
+                        <div className="carousel-dots" aria-label="Choose a project">
+                            {projects.map((item, index) => (
+                                <button key={item.name} type="button" className={index === activeIndex ? "active" : ""}
+                                    onClick={() => showProject(index)} aria-label={`Show ${item.name}`} aria-current={index === activeIndex ? "true" : undefined} />
+                            ))}
+                        </div>
+                        <button type="button" onClick={() => showProject(activeIndex + 1)} aria-label="Next project">→</button>
+                    </div>
+                </div>
             </div>
-            <div className="project">
-                <a href="https://yujisatojr.itch.io/spacecraft" target="_blank" rel="noreferrer"><img src={mock08} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://yujisatojr.itch.io/spacecraft" target="_blank" rel="noreferrer"><h2>Astro Raiders</h2></a>
-                <p>Developed and released a 2D shooting game with C# and Unity. This project is hosted on the Itch.io public marketplace.</p>
-            </div>
-            <div className="project">
-                <a href="https://www.datumlearn.com/" target="_blank" rel="noreferrer"><img src={mock07} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://www.datumlearn.com/" target="_blank" rel="noreferrer"><h2>Datum: Integrated Learning Platform</h2></a>
-                <p>This is an online educational platform that provides high-quality, data science-focused learning resources in the Japanese language. I created the entire platform from scratch using Ruby on Rails.</p>
-            </div>
-            <div className="project">
-                <a href="http://www.wemanage.jp/" target="_blank" rel="noreferrer"><img src={mock06} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="http://www.wemanage.jp/" target="_blank" rel="noreferrer"><h2>WeManage: Real Estate Asset Management</h2></a>
-                <p>This mobile application allows realtors in Japan to securely manage their property information and view future income predictions. This app is built with Ruby on Rails and JavaScript.</p>
-            </div>
-            <div className="project">
-                <a href="https://www.byuh.edu/covid-19-case-management" target="_blank" rel="noreferrer"><img src={mock05} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://www.byuh.edu/covid-19-case-management" target="_blank" rel="noreferrer"><h2>COVID-19 Case Management</h2></a>
-                <p>Built official charts for COVID/vaccination tracking for an educational institution using JavaScript and the Google Sheets API v4. The dashboard served the university's leadership in their decision-making processes.</p>
-            </div>
-            <div className="project">
-                <a href="https://github.com/yujisatojr/multi-reg-analysis" target="_blank" rel="noreferrer"><img src={mock04} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://github.com/yujisatojr/multi-reg-analysis" target="_blank" rel="noreferrer"><h2>Multiple Regression Property Analysis</h2></a>
-                <p>Analyzed the real estate market in Japan and predicted property prices by implementing statistical methods such as OLS and multi-regression analysis. This project leveraged Python and various libraries such as Pandas, NumPy, Matplotlib, and Scikit-Learn.</p>
-            </div>
-            <div className="project">
-                <a href="https://holokai.byuh.edu/programs-of-study" target="_blank" rel="noreferrer"><img src={mock03} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://holokai.byuh.edu/programs-of-study" target="_blank" rel="noreferrer"><h2>Programs of Study</h2></a>
-                <p>Designed and developed a custom component for a CMS-based platform (e.g., 'Brightspot') using Java, Handlebars, and LESS. University students can find their majors of interest through this module.</p>
-            </div>
-            <div className="project">
-                <a href="https://hookele.byuh.edu/transfer-evaluation-guidelines-and-matrix" target="_blank" rel="noreferrer"><img src={mock02} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://hookele.byuh.edu/transfer-evaluation-guidelines-and-matrix" target="_blank" rel="noreferrer"><h2>Transfer Evaluation Matrix</h2></a>
-                <p>Created an interactive CSV table generator with Java, Handlebars, and LESS. This project helps transfer students to quickly identify eligible credits.</p>
-            </div>
-            <div className="project">
-                <a href="https://github.com/yujisatojr/submeowrine" target="_blank" rel="noreferrer"><img src={mock01} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://github.com/yujisatojr/submeowrine" target="_blank" rel="noreferrer"><h2>Submeowrine</h2></a>
-                <p>Developed and released an Android mobile application using Java and Android Studio that runs a 2D shooting game.</p>
-            </div>
-        </div>
-    </div>
+        </section>
     );
 }
 
