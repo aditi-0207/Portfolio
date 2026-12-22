@@ -34,6 +34,17 @@ const projects = [
         link: "https://github.com/Aditi2107/RetailRadar-Blinkit-Sales-Insights-Engine",
         linkLabel: "View on GitHub",
     },
+    {
+        name: "Personal Portfolio",
+        category: "Web development · Portfolio",
+        image: `${process.env.PUBLIC_URL}/projects/portfolio-preview.png`,
+        alt: "Personal portfolio homepage with a dark theme and purple wave design",
+        description: "This portfolio brings together my featured projects, technical experience, and contact details in one responsive site. It uses a clean dark interface with a purple wave visual, theme switching, and dedicated sections for projects and experience.",
+        technologies: ["React", "TypeScript", "SCSS", "Responsive design"],
+        link: "https://github.com/aditi-0207/Portfolio",
+        linkLabel: "View on GitHub",
+        liveLink: "https://aditi-roy-portfolio.vercel.app/",
+    },
 ];
 
 function Project() {
